@@ -24,11 +24,11 @@ for (let i = 0; ; i++) {
     await client.db().command({ ping: 1 })
     break
   } catch (e) {
-    const m = String(e.message || e)
+    const m = String(e.message || e).split('\n')[0].replace(/\.+$/, '')
     if (/auth|Authentication|Invalid scheme|URI|malformed|password/i.test(m) || i >= 40) {
-      fail(`Titra can't reach MongoDB: ${m.split('\n')[0]}. Check MONGO_URL and that the MongoDB service is running.`)
+      fail(`Titra can't reach MongoDB: ${m}. Check MONGO_URL and that the MongoDB service is running.`)
     }
-    if (i % 5 === 0) log(`waiting for MongoDB (${m.split('\n')[0]})`)
+    if (i % 5 === 0) log(`waiting for MongoDB (${m})`)
     await client.close().catch(() => {})
     await sleep(3000)
   }

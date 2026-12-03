@@ -3,5 +3,6 @@
   "short_name": "Time Tracking",
   "description": "Time tracker for freelancers and teams: projects, timesheets, reports",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/two-workspaces/titra/main/icon.png"
+  "image": "https://raw.githubusercontent.com/two-workspaces/titra/main/icon.png",
+  "id": "77892d94-df59-4af8-8c54-83d7505568ae"
 }

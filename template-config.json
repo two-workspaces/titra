@@ -1,0 +1,114 @@
+{
+ "services": {
+  "831f9138-7c88-4218-9cc9-b498a68dfccf": {
+   "icon": "https://raw.githubusercontent.com/two-workspaces/titra/main/icon.png",
+   "name": "Titra",
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": "/",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "repo": "https://github.com/two-workspaces/titra",
+    "rootDirectory": null
+   },
+   "variables": {
+    "PORT": {
+     "defaultValue": "3000",
+     "description": "Port Titra listens on; the Railway domain points here. Leave it at 3000.",
+     "isOptional": false
+    },
+    "ROOT_URL": {
+     "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+     "description": "Address people open Titra at, used in links and emails. Set it to your custom domain when you add one.",
+     "isOptional": false
+    },
+    "ADMIN_EMAIL": {
+     "defaultValue": "admin@example.com",
+     "description": "Email of the administrator, created on the first boot. Change it to yours before deploying: you sign in with it.",
+     "isOptional": false
+    },
+    "ADMIN_PASSWORD": {
+     "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Password of the administrator, set on the first boot (at least 12 characters). Generated; read it here to sign in, then change it in your profile.",
+     "isOptional": false
+    },
+    "ADMIN_NAME": {
+     "defaultValue": "Admin",
+     "description": "Display name of the administrator, used on the first boot.",
+     "isOptional": false
+    },
+    "ALLOW_SIGNUP": {
+     "defaultValue": "false",
+     "description": "true lets anyone with the address create an account. Leave it false and add people under Administration > Users.",
+     "isOptional": false
+    },
+    "MONGO_URL": {
+     "defaultValue": "mongodb://${{MongoDB.MONGO_INITDB_ROOT_USERNAME}}:${{MongoDB.MONGO_INITDB_ROOT_PASSWORD}}@${{MongoDB.RAILWAY_PRIVATE_DOMAIN}}:27017/titra?authSource=admin",
+     "description": "MongoDB over the private network; leave as is.",
+     "isOptional": false
+    },
+    "MAIL_URL": {
+     "defaultValue": "",
+     "description": "Optional: SMTP server for password-reset and notification emails, for example smtps://user:password@smtp.example.com:465. Railway allows outbound SMTP on the Pro plan only.",
+     "isOptional": true
+    },
+    "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+     "defaultValue": "600",
+     "description": "The first boot creates the administrator before Titra opens its port; this gives it time.",
+     "isOptional": false
+    }
+   },
+   "networking": {
+    "serviceDomains": {
+     "<hasDomain>:3000": {
+      "port": 3000
+     }
+    },
+    "tcpProxies": {}
+   },
+   "volumeMounts": {}
+  },
+  "75b8bd83-46fb-4a74-9434-f4dc2fd26e87": {
+   "icon": "https://devicons.railway.app/i/mongodb.svg",
+   "name": "MongoDB",
+   "build": {},
+   "deploy": {
+    "startCommand": "docker-entrypoint.sh mongod --bind_ip_all --ipv6 --wiredTigerCacheSizeGB 0.25",
+    "healthcheckPath": null,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "image": "mongo:8.0.38"
+   },
+   "networking": {
+    "serviceDomains": {},
+    "tcpProxies": {}
+   },
+   "variables": {
+    "MONGO_INITDB_ROOT_USERNAME": {
+     "defaultValue": "titra",
+     "description": "MongoDB root user, created on first boot",
+     "isOptional": false
+    },
+    "MONGO_INITDB_ROOT_PASSWORD": {
+     "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated MongoDB root password, set on first boot",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "60",
+     "description": "Time for MongoDB to shut down cleanly on redeploy",
+     "isOptional": false
+    }
+   },
+   "volumeMounts": {
+    "52f7bd85-c710-4cde-bd2e-0eee1445749b": {
+     "mountPath": "/data/db"
+    }
+   }
+  }
+ }
+}

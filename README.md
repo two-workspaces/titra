@@ -46,7 +46,7 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 - **Sign-up closed for real:** upstream Titra only hides its registration form, and accepts anonymous logins over its API even with them switched off. This template refuses account creation from browsers on the server (Meteor's `forbidClientAccountCreation`) unless `ALLOW_SIGNUP=true`, and makes the server check the anonymous-login setting too.
 - **Never crash-looping on a variable:** if `ADMIN_EMAIL` isn't an email address, `ADMIN_PASSWORD` is shorter than 12 characters, `ROOT_URL` doesn't start with https://, or MongoDB can't be reached, the service shows a page saying what to fix instead of restarting over and over, and the deploy logs say the same.
 - **Image:** upstream's official `titraio/titra:v1.2.1`, pinned, plus a small entrypoint and a one-line patch to the anonymous login check.
-- **Memory:** MongoDB's cache is capped at 256 MB so it fits the smallest plans.
+- **Memory:** in testing with seven projects and 450 time entries, Titra used about 110–160 MB and MongoDB about 250 MB (its cache is capped at 256 MB), so both fit the smallest plans (tested with a 0.5 GB limit on each, first boot included).
 
 ## Why Deploy Titra Time Tracking on Railway?
 

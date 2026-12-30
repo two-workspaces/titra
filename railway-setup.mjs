@@ -60,6 +60,10 @@ if (users === 0) {
   }
   if (!up) { child.kill('SIGKILL'); fail('Titra did not start for its first-boot setup; the deploy logs show why.') }
 
+  // Titra inserts its default settings on start. Since 1.3.3 it refuses to create an account until
+  // this one is there, and it is changed below.
+  for (let i = 0; i < 30 && !(await db.collection('globalsettings').findOne({ name: 'disableUserRegistration' })); i++) await sleep(1000)
+
   const result = await new Promise((resolve) => {
     const ws = new WebSocket(`ws://127.0.0.1:${port}/websocket`)
     const timer = setTimeout(() => { ws.close(); resolve({ error: 'timed out' }) }, 60000)
@@ -81,8 +85,6 @@ if (users === 0) {
       if (m.msg === 'result' && m.id === '1') { clearTimeout(timer); ws.close(); resolve(m) }
     }
   })
-  // Titra inserts its default settings on start; wait for the one we change below.
-  for (let i = 0; i < 30 && !(await db.collection('globalsettings').findOne({ name: 'disableUserRegistration' })); i++) await sleep(1000)
   child.kill('SIGTERM')
   for (let i = 0; i < 30 && !exited; i++) await sleep(500)
   if (!exited) child.kill('SIGKILL')

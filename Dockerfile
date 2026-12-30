@@ -3,14 +3,14 @@
 # port opens), self sign-up closed on the server and not just hidden in the UI, and a notice
 # page instead of a crash loop when a variable is wrong. Everything Titra keeps is in MongoDB,
 # so the app service needs no volume.
-FROM titraio/titra:v1.2.1
+FROM titraio/titra:v1.3.3
 
 USER root
 COPY --chmod=0755 railway-entrypoint.sh /railway/railway-entrypoint.sh
 COPY railway-setup.mjs railway-notice.mjs /railway/
-# Upstream registers the anonymous login handler unconditionally, so anyone could create an
-# account over DDP even with anonymous logins switched off in Titra's settings (the setting is
-# only checked in the browser). Make the server check the setting too. The build fails
+# Upstream registers the anonymous login handler unconditionally, so before 1.3.3 anyone could create
+# an account over DDP even with anonymous logins switched off in Titra's settings. 1.3.3 checks the
+# setting when it creates the account; this patch checks it in the handler too. The build fails
 # if a new release changes that line, so the patch is never silently lost.
 RUN node -e ' \
   const fs = require("fs"); \

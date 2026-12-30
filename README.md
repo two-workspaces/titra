@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/time-tracking?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=titra)
 
-[Titra](https://github.com/kromitgmbh/titra) is open-source time tracking for freelancers and small teams. You track time against projects and tasks with a timer or by hand, see it per day, week or month, share projects with your team, and export timesheets and reports for invoicing (CSV, Excel, or straight into tools like Zammad, Wekan and GitLab). It is a self-hosted alternative to Toggl, Harvest and Clockify. This template runs Titra 1.2.1 on Railway with MongoDB, with the administrator ready on the first boot.
+[Titra](https://github.com/kromitgmbh/titra) is open-source time tracking for freelancers and small teams. You track time against projects and tasks with a timer or by hand, see it per day, week or month, share projects with your team, and export timesheets and reports for invoicing (CSV, Excel, or straight into tools like Zammad, Wekan and GitLab). It is a self-hosted alternative to Toggl, Harvest and Clockify. This template runs Titra 1.3.3 on Railway with MongoDB, with the administrator ready on the first boot.
 
 This is a community template, not made or supported by the Titra authors.
 
@@ -43,9 +43,9 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 
 - **Services:** Titra and MongoDB 8.0 on Railway's private network.
 - **Secrets:** the administrator password and the MongoDB root password are generated per deploy.
-- **Sign-up closed for real:** upstream Titra only hides its registration form, and accepts anonymous logins over its API even with them switched off. This template refuses account creation from browsers on the server (Meteor's `forbidClientAccountCreation`) unless `ALLOW_SIGNUP=true`, and makes the server check the anonymous-login setting too.
+- **Sign-up closed for real:** this template refuses account creation from browsers on the server (Meteor's `forbidClientAccountCreation`) unless `ALLOW_SIGNUP=true`, and makes the server check the anonymous-login setting too. Titra itself checks both on the server since 1.3.3; before that it only hid the form.
 - **Never crash-looping on a variable:** if `ADMIN_EMAIL` isn't an email address, `ADMIN_PASSWORD` is shorter than 12 characters, `ROOT_URL` doesn't start with https://, or MongoDB can't be reached, the service shows a page saying what to fix instead of restarting over and over, and the deploy logs say the same.
-- **Image:** upstream's official `titraio/titra:v1.2.1`, pinned, plus a small entrypoint and a one-line patch to the anonymous login check.
+- **Image:** upstream's official `titraio/titra:v1.3.3`, pinned, plus a small entrypoint and a one-line patch to the anonymous login check.
 - **Memory:** in testing with seven projects and 450 time entries, Titra used about 110–160 MB and MongoDB about 250 MB (its cache is capped at 256 MB), so both fit the smallest plans (tested with a 0.5 GB limit on each, first boot included).
 
 ## Why Deploy Titra Time Tracking on Railway?
